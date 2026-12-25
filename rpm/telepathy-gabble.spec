@@ -19,6 +19,7 @@ Patch20:    wocky-Make-GTK-Docs-optional.patch
 Patch21:    wocky-fix-mem-leak.patch
 Patch22:    wocky-openssl-1.1-compat.patch
 Patch23:    wocky-Fix-build-with-gcc-15.patch
+Patch24:    wocky-TLS12-minimum.patch
 BuildRequires:  pkgconfig(dbus-1) >= 1.1.0
 BuildRequires:  pkgconfig(dbus-glib-1) >= 0.82
 BuildRequires:  pkgconfig(telepathy-glib) >= 0.19.9
