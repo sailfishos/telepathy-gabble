@@ -1,0 +1,26 @@
+diff --git a/wocky/wocky-openssl.c b/wocky/wocky-openssl.c
+index fa5f1d5..155880e 100644
+--- a/wocky/wocky-openssl.c
++++ b/wocky/wocky-openssl.c
+@@ -1812,12 +1812,19 @@ wocky_tls_session_constructed (GObject *object)
+     }
+   else
+     {
+-      DEBUG ("I'm a client; using TLSv1_client_method");
+-      session->method = (SSL_METHOD *) TLSv1_client_method ();
++      DEBUG ("I'm a client; using TLS_client_method");
++      session->method = (SSL_METHOD *) TLS_client_method ();
+     }
+ 
+   session->ctx = SSL_CTX_new (session->method);
+ 
++  if (session->ctx == NULL)
++    g_error ("SSL_CTX_new() failed");
++
++  if (!session->server &&
++      SSL_CTX_set_min_proto_version (session->ctx, TLS1_2_VERSION) != 1)
++    g_error ("Unable to enforce minimum TLS version 1.2");
++
+   if (!SSL_CTX_set_default_verify_paths (session->ctx))
+     g_warning ("SSL_CTX_set_default_verify_paths() failed");
+ 
